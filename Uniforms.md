@@ -102,8 +102,8 @@ Returns a supplier that always yields the given value. Useful for setting a unif
 ### Time
 
 ```java
-UniformSuppliers.gameTime()      // DoubleSupplier — world tick time as a float
-UniformSuppliers.partialTick()   // DoubleSupplier — current frame's tick progress, 0.0 to 1.0
+UniformSuppliers.gameTime()      // DoubleSupplier - world tick time as a float
+UniformSuppliers.partialTick()   // DoubleSupplier - current frame's tick progress, 0.0 to 1.0
 ```
 
 `gameTime()` increases monotonically with world ticks. It is suitable for driving time-based animations in shaders.
