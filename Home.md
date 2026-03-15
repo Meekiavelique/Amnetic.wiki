@@ -8,7 +8,7 @@ Amnetic is a Minecraft 1.21.11 Fabric rendering utility library.
 
 **Post-processing effects**
 
-Register fullscreen post-processing effects using JSON pipelines and shaders. Effects can be enabled conditionally, smoothly faded in or out, configured with dynamic uniform values from the game state, and applied at two points in the frame: before the HUD or after all rendering, including the GUI.
+Register fullscreen post-processing effects using JSON pipelines and shaders. Effects can be enabled conditionally, smoothly faded in or out, configured with dynamic uniform values from the game state or custom uniform values, and applied at two points in the frame: before the HUD or after all rendering, including the GUI.
 
 
 ## Planned scope
