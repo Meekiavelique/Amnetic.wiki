@@ -1,6 +1,6 @@
 # Amnetic
 
-Amnetic is a Minecraft 1.21.1 Fabric rendering utility library. 
+Amnetic is a Minecraft 1.21.11 Fabric rendering utility library. 
 
 ---
 
