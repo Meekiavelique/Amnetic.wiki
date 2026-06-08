@@ -1,63 +1,64 @@
-# Amnetic
+<p align="center">
+  <img src="https://files.catbox.moe/jdrud4.png" alt="Java" />
+</p>
+<p align="center">
+  <a href="https://github.com/Meekiavelique/Amnetic/releases">
+    <img src="https://img.shields.io/github/v/release/Meekiavelique/Amnetic?style=for-the-badge&color=2ea44f&label=LATEST%20RELEASE" alt="Latest Release" />
+  </a>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Running%20on-Fabric-2C2C2C?style=for-the-badge&logo=openjdk&logoColor=white" alt="Running on Fabric" />
+  <a href=" "><img src="https://img.shields.io/badge/Wiki-Documentation-4A90E2?style=for-the-badge&logo=gitbook&logoColor=white" alt="Wiki" /></a>
+  <a href="https://discord.gg/avSH2JTfef"><img src="https://img.shields.io/badge/Discord-online-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+</p>
 
-Amnetic is a Minecraft 26.1.2 Fabric rendering utility library. 
+<p align="center">
+A Fabric rendering utility library for Minecraft 26.1.2 
+</p>
 
----
+## Installation
 
-## Current scope
+Add the repository and dependency to your `build.gradle`:
 
-**Post-processing effects**
+```groovy
+repositories {
+    maven { url "https://maven.meekhasto.rest" }
+}
 
-Register fullscreen post-processing effects using JSON pipelines and shaders. Effects can be enabled conditionally, smoothly faded in or out, configured with dynamic uniform values from the game state, and applied at two points in the frame: before the HUD or after all rendering, including the GUI.
+dependencies {
+    modImplementation "com.meekdev:amnetic:{version}"
+}
+```
 
-**Compute shaders**
 
-Run general-purpose GPU work from the client: load `.comp` programs, dispatch work groups, and exchange bulk data through shader storage buffers and textures, with a capability probe for graceful fallback.
+## Planned Features
 
-**Particles**
+**Framebuffer Utilities** - Off-screen render-target abstraction. It will support render-to-texture, ping-pong multi-passe buffers, main scene color/depth capture, MRT/G-buffer targets.
 
-A CPU-simulated, GPU-billboarded particle system that composites on the deferred renderer. You supply the fragment shader and texture; the library handles lifecycle, motion, and camera-facing geometry, plus a scene-depth texture for soft particles.
+**Deferred Lights** - Point and spot lights (color, range, falloff, spot cone, specular). Uses full G-buffer lighting for Amnetic geometry, depth-normal for the vanilla world and support occlusion.
 
-**Instanced rendering**
+**Model Renderer (glTF / OBJ)** - Loads glTF 2.0 and OBJ files and renders them through the existing instanced/mesh pipeline. Includes PBR metallic-roughness materials, GPU instancing, G-buffer output (so models are automatically deferred-lit), and skeletal animation with GPU skinning.
 
-Draw one mesh thousands of times in a single draw call with per-instance transforms and colors. Built-in shaders cover transform, transform+color, and textured-billboard cases; custom layouts and shaders are supported.
 
-**World meshes**
+## Docs
 
-A generic world-space mesh render type for custom geometry (fog walls, force fields, beams) with your own shaders, two material textures, and scene-depth access.
+Full reference are in the [wiki](../../wiki):
 
-**Camera**
-
-Read-only camera queries (world↔screen projection, frustum tests, ray-picking), additive camera effects (shake, impulse/kick, FOV punch, spring) with a per-frame modifier hook for your own motion, and a cinematic director that takes over the camera and blends back.
-
-**Animation**
-
-A small tween and timeline engine for animating any value over time, with easing curves, delay, repeat and yoyo, and lifecycle callbacks. Built-in interpolators cover floats, vectors, colors, angles, and orientations, and you can add your own. The camera effects and director are built on it.
-
-## Planned scope
-
-The following areas are planned for future releases. None of them are available yet.
-
-- Second-camera rendering
-- FrameGraph pass injection
-- Deferred lighting support
-
----
-
-## Navigation
-
-| Page | Description |
-|---|---|
-| [Getting Started](Getting-Started) | How to add Amnetic to your mod and register your first effect |
-| [Post-Processing](Post-Processing) | Full reference for `PostEffects`, `PostEffectHandle`, `RenderPhase`, priority, and the fade system |
-| [Uniforms](Uniforms) | `UniformSuppliers` reference and an explanation of how uniform blocks work |
-| [Writing Shaders](Writing-Shaders) | JSON pipeline format, GLSL conventions, and a complete worked example |
-| [Compute Shaders](Compute-Shaders) | `ComputeShader`, `ShaderStorageBuffer`, `ComputeTexture`, and the capability probe |
-| [Particles](Particles) | The `Particles` facade, the billboard shader contract, and `SceneDepth` soft particles |
-| [Instanced Rendering](Instanced-Rendering) | `InstancedMesh`, built-in shaders, layouts, `MeshData`, render state, and phases |
-| [Camera](Camera) | `AmneticCamera` queries, `CameraEffects` + `CameraModifier`, and the `CameraDirector` |
-| [Tweens](Tweens) | The `Animations` engine, `Tween` and `Timeline`, easing curves, and interpolators |
-| [Mesh Pipeline](Mesh-Pipeline) | Generic world-space mesh render type for custom geometry |
-tessellation |
+- [Home](../../wiki/Home) - overview and navigation
+- [Getting Started](../../wiki/Getting-Started) - setup and first effect
+- [Post-Processing](../../wiki/Post-Processing) - full API reference
+- [Uniforms](../../wiki/Uniforms) - suppliers and block name conventions
+- [Writing Shaders](../../wiki/Writing-Shaders) - pipeline format and GLSL conventions
+- [Compute Shaders](../../wiki/Compute-Shaders) - compute programs, SSBOs, and textures
+- [Particles](../../wiki/Particles) - particle system and soft particles
+- [Instanced Rendering](../../wiki/Instanced-Rendering) - GPU instancing helpers
+- [Camera](../../wiki/Camera) - queries, effects, and the cinematic director
+- [Mesh Pipeline](../../wiki/Mesh-Pipeline) - custom world-space geometry
 
 ---
+
+## IA USAGE
+The only things i used ia for in this project is to correct my spelling and coherence in the wiki
+
+## License
+
+See [LICENSE.txt](LICENSE.txt).
